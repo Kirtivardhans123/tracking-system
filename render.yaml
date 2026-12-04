@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: tracking-system
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "26.14.0"
+      - key: TRACKING_HOST
+        value: "0.0.0.0"
+      - key: TRACKING_RENDER_PROXY
+        value: "1"
+      - key: TRACKING_DATA_DIR
+        value: /var/data/tracking-system
+    disk:
+      name: tracking-data
+      mountPath: /var/data
+      sizeGB: 5
